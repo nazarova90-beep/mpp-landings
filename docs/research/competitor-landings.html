@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MP Profit — анализ лендингов конкурентов</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #1a1d23;
+    --muted: #5b6370;
+    --line: #e3e7ec;
+    --accent: #2563eb;
+    --green: #1f8a65;
+    --green-bg: #e8f5ef;
+    --amber: #b7791f;
+    --amber-bg: #fbf3e4;
+    --red: #c0392b;
+    --red-bg: #fbeae8;
+    --blue-bg: #e8f0fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55; font-size: 16px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.top { margin-bottom: 28px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 10px; }
+  p { margin: 10px 0; }
+  .subtitle { color: var(--muted); font-size: 16px; margin: 0; }
+  .lead { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 15px; }
+  .lead b { color: var(--ink); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+         background: var(--blue-bg); padding: 3px 10px; border-radius: 20px; vertical-align: middle; margin-left: 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+          border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f0f2f5; font-size: 13px; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  ul.feat { margin: 8px 0; padding-left: 0; list-style: none; }
+  ul.feat li { position: relative; padding-left: 22px; margin: 9px 0; font-size: 15px; }
+  ul.feat li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 7px; height: 7px;
+                       border-radius: 50%; background: var(--accent); }
+
+  .take { border-radius: 12px; padding: 12px 16px; margin: 14px 0 4px; border: 1px solid #bfe3d3;
+          background: var(--green-bg); font-size: 15px; }
+  .take b { color: var(--green); }
+
+  ol.numbered { padding-left: 0; list-style: none; counter-reset: step; }
+  ol.numbered li { position: relative; padding-left: 38px; margin: 10px 0; font-size: 15px; counter-increment: step; }
+  ol.numbered li::before { content: counter(step); position: absolute; left: 0; top: 0;
+        width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+        font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .twelve { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 18px; }
+
+  .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .pill { display:inline-block; font-size:12px; font-weight:600; padding:2px 9px; border-radius:20px; }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.red { background: var(--red-bg); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>MP Profit — анализ лендингов конкурентов <span class="tag">июнь 2026</span></h1>
+    <p class="subtitle">Какие приёмы на посадочных страницах конкурентов работают и что забрать в лендинги MP Profit.</p>
+  </header>
+
+  <p class="lead">
+    <b>Что такое лендинг и «приём».</b> Лендинг — это страница-«витрина» с одной целью: убедить
+    посетителя оставить заявку или зарегистрироваться. «Приём» — конкретный блок или ход (например,
+    отзывы с цифрами или гарантия возврата денег), который повышает доверие и подталкивает к действию.
+    Ниже — каталог таких приёмов у конкурентов и план, что взять себе.
+  </p>
+
+  <h2>Какие лендинги изучены</h2>
+  <table>
+    <thead>
+      <tr><th>Конкурент</th><th>Сайт</th><th>Тип продукта</th><th>Чем силён лендинг</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>TrueStats</b></td><td><a href="https://truestats.ru/">truestats.ru</a></td><td>Оцифровка прибыли (прямой конкурент)</td><td>Отзывы-блогеры с оборотами, история основателей, FAQ</td></tr>
+      <tr><td><b>MPStats</b></td><td><a href="https://mpstats.io/">mpstats.io</a></td><td>Внешняя аналитика ниш</td><td>Заголовки-вопросы, навигация «по задачам», AI</td></tr>
+      <tr><td><b>Seller24</b></td><td><a href="https://seller24.ru/">seller24.ru</a></td><td>Аналитика + фин. учёт</td><td>Кейс с цифрами, знаки доверия, 2 портрета ЦА</td></tr>
+      <tr><td><b>InSales</b></td><td><a href="https://www.insales.ru/page/marketplace">insales.ru</a></td><td>Управление продажами + AI</td><td>AI-аналитик «просто задай вопрос»</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. TrueStats — эталон доверия и работы с возражениями</h2>
+  <p>Прямой конкурент. Самый «продающий» лендинг в нише оцифровки. Сильные приёмы:</p>
+  <ul class="feat">
+    <li><b>Заголовок с конкретикой.</b> «Считаем доходы, расходы и прибыль на WB, Ozon и Яндекс.Маркет» + «Проанализируем <b>50+ метрик</b> и подсветим, сколько вы реально заработали после всех удержаний».</li>
+    <li><b>Один призыв везде.</b> Кнопка «Попробовать на 3 дня» повторяется в каждом блоке.</li>
+    <li><b>Оцифрованная выгода.</b> «Сэкономит вам <b>до 10 часов в неделю</b>», «избавьтесь от Excel». Продают сэкономленное время, а не функцию.</li>
+    <li><b>Снятие риска.</b> «Подключитесь сейчас — бесплатно подгрузим данные за <b>3 месяца</b>». Польза сразу, риска ноль.</li>
+    <li><b>Вкладки с функциями.</b> Оцифровка / РНП / Аналитика РК / Финансы / План-факт / Склад — каждая: выгоды + скриншот + кнопка.</li>
+    <li><b>Named-отзывы.</b> Имя, Telegram-канал, оборот: «80 млн/мес», «30–40 млн/мес», «продал &gt;400 000 товаров». Резко повышает доверие.</li>
+    <li><b>История и команда.</b> Блок про основателей: «ушёл из Газпрома», «CTO — опыт в Yandex». Люди покупают у людей.</li>
+    <li><b>Счётчик клиентов.</b> «Помогает более <b>3500 селлерам</b>».</li>
+    <li><b>FAQ = возражения.</b> «В чём отличие от Excel и встроенной аналитики?», «Нужно ли что-то вручную?», «Подойдёт ли крупным?».</li>
+    <li><b>Цены с переключателем.</b> 1/3/6/12 мес, скидки −10/−15/−20%, зачёркнутая цена и «цена за весь период».</li>
+  </ul>
+  <div class="take"><b>Что берём:</b> named-отзывы с оборотами и каналами · оцифрованная выгода (часы/деньги) · «подгрузим данные за 3 месяца» · FAQ с разбором «чем отличается от Excel» · блок об основателях.</div>
+
+  <h2>2. MPStats — заголовки-вопросы и навигация «по задачам»</h2>
+  <p>Другой сегмент (внешняя аналитика), но подача отличная:</p>
+  <ul class="feat">
+    <li><b>Заголовки-вопросы селлера.</b> «Где есть спрос и деньги?», «Как действуют конкуренты?», «Какая карточка продаёт лучше?». Человек узнаёт свои вопросы.</li>
+    <li><b>Навигация по «работам».</b> «Выйти на маркетплейсы / Создать карточку / Поднять продажи / Избавиться от рутины» — выбор по задаче, а не по функции.</li>
+    <li><b>Ценность через бандл.</b> «От 6 495 ₽/мес — вся связка из <b>15 инструментов</b> в одной подписке».</li>
+    <li><b>Логотипы партнёров</b> («Совместно с…») — заём авторитета.</li>
+    <li><b>Срочность.</b> «Демо-доступ на 24 часа», промо «Скидка 50%».</li>
+  </ul>
+  <div class="take"><b>Что берём:</b> заголовки-вопросы под боли · переключатель «по задачам/аудиториям» · подача цены как «всё включено за одни деньги».</div>
+
+  <h2>3. Seller24 — знаки доверия, кейсы и портреты аудитории</h2>
+  <ul class="feat">
+    <li><b>Знаки доверия в начале.</b> «Сертифицированное <b>Gold-агентство WB</b>», «реестр аккредитованных ИТ-компаний», «реестр <b>отечественного ПО</b>». У MP Profit есть аналог — надо вынести наверх.</li>
+    <li><b>Два портрета ЦА на странице.</b> Отдельные блоки «<b>Начинающий селлер</b>» и «<b>Опытный продавец</b>» с разной болью. Прямая подсказка для наших отдельных лендингов.</li>
+    <li><b>Кейс «было → стало».</b> «Рентабельность +<b>17%</b>»; «у продавца одежды с <b>6% до 23%</b>». Конкретный результат убеждает сильнее обещаний.</li>
+    <li><b>Лид-магнит + дефицит.</b> «Бесплатный аудит», «количество аудитов в неделю <b>ограничено</b>».</li>
+    <li><b>«Как это работает» за 3 шага.</b> Подключите API → соберём данные за 90 дней → дашборды за 5 минут. Снимает страх внедрения.</li>
+    <li><b>Счётчик клиентов.</b> «Более <b>5000 селлеров</b> повысили прибыль».</li>
+  </ul>
+  <div class="take"><b>Что берём:</b> знаки доверия наверх · отдельные блоки/лендинги «новичок» и «опытный» · кейс «было → стало» с процентами · бесплатный аудит с ограничением.</div>
+
+  <h2>4. InSales — AI как «понятный помощник»</h2>
+  <ul class="feat">
+    <li><b>Ценность через диалог.</b> «Просто задайте вопрос: <i>Почему упала выручка?</i> — и AI ответит с цифрами и рекомендациями». Сложную аналитику подают как простой разговор.</li>
+  </ul>
+  <div class="take"><b>Что берём (на будущее):</b> когда выйдет AI по роадмапу — позиционировать как «спроси — получи ответ», а не «нейросеть для анализа».</div>
+
+  <h2>Сводка: 12 приёмов, которые работают у всех</h2>
+  <div class="twelve">
+    <ol class="numbered">
+      <li><b>Конкретные цифры в заголовке</b> (50+ метрик, 15 инструментов) вместо общих слов.</li>
+      <li><b>Оцифрованная выгода:</b> сэкономленные часы и деньги, а не перечень функций.</li>
+      <li><b>Named-отзывы</b> с именем, оборотом и Telegram-каналом.</li>
+      <li><b>Кейсы «было → стало»</b> с процентами роста.</li>
+      <li><b>Заголовки-вопросы</b> под реальные боли селлера.</li>
+      <li><b>Знаки доверия</b> (партнёрства, реестр ПО, данные в РФ) в верхней части.</li>
+      <li><b>Счётчики</b> (N селлеров, N млрд оборота).</li>
+      <li><b>FAQ</b> как разбор возражений, особенно «чем лучше Excel».</li>
+      <li><b>Снятие риска:</b> бесплатный период без карты + «подгрузим прошлые данные».</li>
+      <li><b>«Как это работает» за 3–4 шага.</b></li>
+      <li><b>Единый повторяющийся призыв</b> к действию по всей странице.</li>
+      <li><b>Цены с переключателем периода</b>, зачёркнутой ценой и скидкой за год.</li>
+    </ol>
+  </div>
+
+  <h2>Что у лендинга MP Profit уже есть, а чего не хватает</h2>
+  <p>На сайте <a href="https://mpprofit.ru/">mpprofit.ru</a> <span class="pill green">уже есть</span>: вкладки функций, блок «для кого», тарифы с переключателем периода, мобильное приложение, Telegram-бот, дорожная карта, форма регистрации, счётчик «оборот &gt; 10 млрд ₽».</p>
+  <table>
+    <thead>
+      <tr><th>Приём</th><th>Есть у конкурентов</th><th>На MP Profit</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Named-отзывы с оборотами и каналами</td><td>TrueStats</td><td>Только картинки «Отзыв» без текста и имён</td></tr>
+      <tr><td>Кейс «было → стало» с цифрами</td><td>Seller24</td><td>Нет</td></tr>
+      <tr><td>FAQ / разбор возражений</td><td>TrueStats, MPStats</td><td>Нет</td></tr>
+      <tr><td>История и команда основателей</td><td>TrueStats</td><td>Нет</td></tr>
+      <tr><td>Оцифрованная выгода (часы/деньги)</td><td>TrueStats</td><td>Частично («за секунды»), без «N часов»</td></tr>
+      <tr><td>Знаки доверия в первом экране</td><td>Seller24</td><td>Статус партнёра есть, но не вынесен наверх</td></tr>
+      <tr><td>Заголовки-вопросы под боли</td><td>MPStats</td><td>Нет</td></tr>
+      <tr><td>Сравнение с конкурентом по цене</td><td>— (свободная ниша)</td><td>Нет, а это наш козырь (299 ₽ vs 2 999 ₽)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Рекомендованная структура лендинга MP Profit</h2>
+  <p>Готовый «скелет» на основе лучших приёмов конкурентов + наших УТП:</p>
+  <div class="twelve">
+    <ol class="numbered">
+      <li><b>Первый экран:</b> заголовок с цифрой и выгодой («Реальная чистая прибыль на WB, Ozon, Яндекс Маркет и <b>Детском Мире</b> — от 299 ₽/мес») + знаки доверия рядом + кнопка «3 дня бесплатно без карты».</li>
+      <li><b>Полоса доверия:</b> логотипы маркетплейсов + «официальный партнёр WB и ЯМ» + «оборот наших селлеров &gt; 10 млрд ₽».</li>
+      <li><b>Боли в виде вопросов:</b> «Сколько вы реально заработали после всех комиссий?», «Какой товар убыточен?», «Где деньги бизнеса прямо сейчас?».</li>
+      <li><b>Выгода в цифрах:</b> «Экономьте до N часов в неделю», «данные за секунды, без Excel».</li>
+      <li><b>Функции по вкладкам:</b> Дашборд / ОПиУ / ДДС / ABC / Юнит-экономика / Команда.</li>
+      <li><b>Наш козырь — сравнение:</b> мини-таблица «MP Profit 299 ₽ vs TrueStats 2 999 ₽» + «единственные с Детским Миром».</li>
+      <li><b>Кейс «было → стало»</b> с реальными цифрами (собрать у клиентов).</li>
+      <li><b>Named-отзывы</b> с именами, оборотами и Telegram-каналами.</li>
+      <li><b>Как начать за 4 шага:</b> регистрация → подтянем данные → укажите себестоимость → смотрите прибыль.</li>
+      <li><b>Тарифы</b> с переключателем периода и скидкой до 30% за год.</li>
+      <li><b>FAQ:</b> «Чем отличается от Excel?», «Нужно ли что-то вручную?», «Безопасны ли данные?», «Поддерживаете ли Детский Мир?».</li>
+      <li><b>Финальный призыв + форма</b> регистрации.</li>
+    </ol>
+  </div>
+  <p class="note">Под каждую аудиторию (новички, Детский Мир, бизнес с командой и т. д.) меняются только первый экран, боли-вопросы и отзывы — остальной скелет общий.</p>
+
+  <footer>
+    Источники: лендинги <a href="https://truestats.ru/">TrueStats</a>, <a href="https://mpstats.io/">MPStats</a>,
+    <a href="https://seller24.ru/">Seller24</a>, <a href="https://www.insales.ru/page/marketplace">InSales</a>,
+    текущий сайт <a href="https://mpprofit.ru/">MP Profit</a>. Июнь 2026 · цены и блоки конкурентов могут меняться.
+  </footer>
+
+</div>
+</body>
+</html>

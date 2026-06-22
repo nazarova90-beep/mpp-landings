@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MP Profit — анализ рынка и конкурентов</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #1a1d23;
+    --muted: #5b6370;
+    --line: #e3e7ec;
+    --accent: #2563eb;
+    --green: #1f8a65;
+    --green-bg: #e8f5ef;
+    --amber: #b7791f;
+    --amber-bg: #fbf3e4;
+    --red: #c0392b;
+    --red-bg: #fbeae8;
+    --blue-bg: #e8f0fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.top { margin-bottom: 32px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 24px 0 10px; }
+  p { margin: 10px 0; }
+  .subtitle { color: var(--muted); font-size: 16px; margin: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+         background: var(--blue-bg); padding: 3px 10px; border-radius: 20px; vertical-align: middle; margin-left: 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat .num { font-size: 24px; font-weight: 700; }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat.green .num { color: var(--green); }
+  .stat.amber .num { color: var(--amber); }
+  .stat.blue .num { color: var(--accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cards.three { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card .small { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .card p { margin: 0; font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+          border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f0f2f5; font-size: 13px; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.highlight td { background: var(--green-bg); }
+  tr.highlight td:first-child { font-weight: 700; color: var(--green); }
+
+  .bars { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 90px; align-items: center; gap: 12px; margin: 9px 0; }
+  .bar-row .name { font-size: 14px; font-weight: 600; }
+  .bar-track { background: #eef1f5; border-radius: 6px; height: 22px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; }
+  .bar-fill.green { background: var(--green); }
+  .bar-row .val { font-size: 14px; text-align: right; color: var(--muted); }
+
+  .callout { border-radius: 12px; padding: 14px 16px; margin: 16px 0; border: 1px solid; }
+  .callout .ct { font-weight: 700; margin-bottom: 4px; }
+  .callout.green { background: var(--green-bg); border-color: #bfe3d3; }
+  .callout.green .ct { color: var(--green); }
+  .callout.blue { background: var(--blue-bg); border-color: #c7dbfb; }
+  .callout.blue .ct { color: var(--accent); }
+  .callout.amber { background: var(--amber-bg); border-color: #ecd9b0; }
+  .callout.amber .ct { color: var(--amber); }
+
+  .swot { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .swot .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; border-top: 3px solid; }
+  .swot .box.s { border-top-color: var(--green); }
+  .swot .box.w { border-top-color: var(--amber); }
+  .swot .box.o { border-top-color: var(--accent); }
+  .swot .box.t { border-top-color: var(--red); }
+  .swot .box h4 { margin: 0 0 10px; font-size: 15px; }
+  .swot ul { margin: 0; padding-left: 18px; }
+  .swot li { margin: 7px 0; font-size: 14px; }
+
+  .src { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .stats, .cards, .cards.three, .swot { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 90px 1fr 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>MP Profit — анализ рынка и конкурентов <span class="tag">SaaS · маркетплейсы РФ</span></h1>
+    <p class="subtitle">
+      Исследование для подготовки лендингов под разные целевые аудитории. Сервис: оцифровка бизнеса
+      на маркетплейсах (Wildberries, Ozon, Яндекс Маркет, Детский Мир). Данные — 2025–2026 гг.
+    </p>
+  </header>
+
+  <!-- ── РЫНОК ── -->
+  <h2>1. Размер и состояние рынка</h2>
+  <p>Кому в принципе можно продавать сервис и куда движется спрос.</p>
+
+  <div class="stats">
+    <div class="stat blue"><div class="num">15+ трлн ₽</div><div class="lbl">Рынок e-commerce РФ, прогноз 2026 (+15%)</div></div>
+    <div class="stat amber"><div class="num">~550 тыс</div><div class="lbl">Активных селлеров (было ~700 тыс)</div></div>
+    <div class="stat"><div class="num">6 трлн ₽</div><div class="lbl">Продажи WB + Ozon за 2025 (+36%)</div></div>
+    <div class="stat"><div class="num">62%</div><div class="lbl">Доля маркетплейсов в объёме продаж e-com</div></div>
+  </div>
+  <p class="src">
+    Источники:
+    <a href="https://datainsight.ru/DI_eCommerce_2026">Data Insight, e-commerce 2026</a>,
+    <a href="https://datainsight.ru/DI_FV_SiM_2026">Data Insight — селлеры и маркетплейсы 2026</a>,
+    <a href="https://42clouds.com/ru-ru/blog/marketplaces/novye-komissii-marketplejsov-kto-iz-sellerov-vyzhivaet-a-kto-uhodit-s-rynka/">42Clouds</a>,
+    <a href="https://oborot.ru/articles/issledovanie-ecommerce-rynok-18-i267132.html">Oborot.ru</a>.
+  </p>
+
+  <h3>Продажи WB + Ozon по годам, трлн ₽</h3>
+  <div class="bars">
+    <div class="bar-row">
+      <span class="name">2023</span>
+      <span class="bar-track"><span class="bar-fill" style="width:46%"></span></span>
+      <span class="val">≈ 2,75</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">2024</span>
+      <span class="bar-track"><span class="bar-fill" style="width:73%"></span></span>
+      <span class="val">≈ 4,4</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">2025</span>
+      <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
+      <span class="val">6,0 (факт)</span>
+    </div>
+  </div>
+  <p class="src">
+    2025 — факт (6 трлн ₽, рост +36,4%). 2023–2024 — оценка на основе опубликованных темпов роста
+    (2024 ≈ +60%). Источники:
+    <a href="https://www.kommersant.ru/doc/8550159">Коммерсантъ</a>,
+    <a href="https://42clouds.com/ru-ru/blog/marketplaces/novye-komissii-marketplejsov-kto-iz-sellerov-vyzhivaet-a-kto-uhodit-s-rynka/">42Clouds</a>.
+  </p>
+
+  <h3>4 тренда, которые работают в пользу MP Profit</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>Консолидация рынка</h4>
+      <p>Число продавцов впервые сократилось — с ~700 тыс до ~550 тыс. Слабые уходят, остаются профессионалы, которым нужны инструменты, а не интуиция.</p>
+    </div>
+    <div class="card">
+      <h4>Профессионализация</h4>
+      <p>Ключевой фактор успеха теперь — не объём продаж, а умение управлять экономикой каждого товара. Это ровно то, что считает MP Profit.</p>
+    </div>
+    <div class="card">
+      <h4>Денег на одного селлера больше</h4>
+      <p>Медианная выручка оставшихся продавцов — 574,5 тыс ₽, максимум за 4 года. Растёт и готовность платить за учёт прибыли.</p>
+    </div>
+    <div class="card">
+      <h4>Рост замедляется</h4>
+      <p>В 2026 WB и Ozon вырастут на ~20% (против +36% и +60% ранее). При узких маржах цена ошибки выше — контроль затрат критичен.</p>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <div class="ct">Вывод по рынку</div>
+    Рынок сужается «по головам», но деньги концентрируются у профессиональных селлеров, которым жизненно важно
+    видеть реальную прибыль и контролировать затраты. Спрос смещается от «графиков выручки» к управлению
+    экономикой — это попутный ветер для MP Profit.
+  </div>
+
+  <!-- ── КОНКУРЕНТЫ ── -->
+  <h2>2. Сравнение конкурентов</h2>
+  <p>MP Profit выделен зелёным. «Цена от» — минимальный платный тариф (округлённо, ₽/мес).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Сервис</th>
+        <th>Маркетплейсы</th>
+        <th>Фокус продукта</th>
+        <th>Упр. учёт</th>
+        <th class="num">Цена от</th>
+        <th>Пробный период</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td>MP Profit</td><td>WB, Ozon, ЯМ, Детский Мир</td><td>Оцифровка прибыли + команда</td>
+        <td>ОПиУ, ДДС, Баланс</td><td class="num">299 ₽</td><td>3 дня, без карты</td>
+      </tr>
+      <tr>
+        <td>TrueStats</td><td>WB, Ozon, ЯМ</td><td>Оцифровка прибыли (прямой конкурент)</td>
+        <td>ОПиУ</td><td class="num">2 999 ₽</td><td>3 дня за 1 ₽</td>
+      </tr>
+      <tr>
+        <td>LikeStats</td><td>WB, Ozon, Avito</td><td>Внешняя + внутренняя аналитика, SEO</td>
+        <td>Фин. аналитика</td><td class="num">3 590 ₽</td><td>плагин беспл.</td>
+      </tr>
+      <tr>
+        <td>InSales</td><td>WB, Ozon, ЯМ</td><td>Управление продажами + AI-аналитик</td>
+        <td>ОПиУ</td><td class="num">4 080 ₽</td><td>7 дней</td>
+      </tr>
+      <tr>
+        <td>MPStats</td><td>WB, Ozon, ЯМ</td><td>Внешняя аналитика ниш и конкурентов</td>
+        <td>Нет</td><td class="num">4 990 ₽</td><td>плагин беспл.</td>
+      </tr>
+      <tr>
+        <td>Moneyplace</td><td>7 площадок</td><td>Мульти-площадочная аналитика</td>
+        <td>Базовый фин.</td><td class="num">по запросу</td><td>плагин беспл.</td>
+      </tr>
+      <tr>
+        <td>Seller24</td><td>WB, Ozon</td><td>Аналитика + операционный учёт</td>
+        <td>ОПиУ (PnL)</td><td class="num">по запросу</td><td>—</td>
+      </tr>
+      <tr>
+        <td>Финансист</td><td>WB, Ozon, ЯМ + 1С</td><td>Управленческий учёт (для финдиректора)</td>
+        <td>ОПиУ, ДДС, Баланс</td><td class="num">~2 050 ₽</td><td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="src">
+    Источники цен:
+    <a href="https://truestats.ru/">TrueStats</a>,
+    <a href="https://likestats.io/">LikeStats</a>,
+    <a href="https://www.insales.ru/page/marketplace">InSales</a>,
+    <a href="https://vc.ru/services/2798620-analitika-marketpleysov-top-20-servisov-dlya-wildberries-i-ozon">MPStats / обзоры vc.ru</a>,
+    <a href="https://mpagency.ru/blog/obzor-moneyplace/">Moneyplace</a>,
+    <a href="https://toolfox.ru/services/s/seller24">Seller24</a>,
+    <a href="https://zhiza.evotor.ru/top-7-servisov-upravlencheskogo-uchyota-kak-vybrat-instrument-pod-zadachi-vashego-biznesa/">обзор управленческого учёта</a>.
+  </p>
+
+  <h3>Минимальная цена входа, ₽/мес</h3>
+  <div class="bars">
+    <div class="bar-row">
+      <span class="name">MP Profit</span>
+      <span class="bar-track"><span class="bar-fill green" style="width:6%"></span></span>
+      <span class="val">299 ₽</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">TrueStats</span>
+      <span class="bar-track"><span class="bar-fill" style="width:60%"></span></span>
+      <span class="val">2 999 ₽</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">LikeStats</span>
+      <span class="bar-track"><span class="bar-fill" style="width:72%"></span></span>
+      <span class="val">3 590 ₽</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">InSales</span>
+      <span class="bar-track"><span class="bar-fill" style="width:82%"></span></span>
+      <span class="val">4 080 ₽</span>
+    </div>
+    <div class="bar-row">
+      <span class="name">MPStats</span>
+      <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
+      <span class="val">4 990 ₽</span>
+    </div>
+  </div>
+  <p class="src">
+    MP Profit дешевле ближайшего прямого конкурента (TrueStats) примерно в 10 раз. У InSales и MPStats есть
+    бесплатные базовые опции, но платные тарифы заметно дороже.
+  </p>
+
+  <h3>Рынок делится на 3 типа сервисов</h3>
+  <div class="cards three">
+    <div class="card">
+      <h4>1. Внешняя аналитика рынка</h4>
+      <p class="small">MPStats, Moneyplace, LikeStats</p>
+      <p>Смотрят «наружу»: ниши, конкуренты, спрос, SEO. Помогают выбрать, что продавать. Прибыль конкретного магазина считают слабо.</p>
+    </div>
+    <div class="card">
+      <h4>2. Оцифровка прибыли</h4>
+      <p class="small">TrueStats, InSales, MP Profit</p>
+      <p>Смотрят «внутрь» магазина: реальная чистая прибыль после всех затрат. Здесь основное поле боя MP Profit.</p>
+    </div>
+    <div class="card">
+      <h4>3. Управленческий учёт</h4>
+      <p class="small">Финансист, Seller24, Финтабло</p>
+      <p>Полноценные финансы: ОПиУ, ДДС, Баланс. Дороже и сложнее, часто требуют 1С. MP Profit сюда «дотягивается» — редкость для дешёвого сервиса.</p>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <div class="ct">Где «свободное место»</div>
+    Ни один доступный по цене сервис не объединяет сразу три вещи: оцифровку прибыли + управленческий учёт
+    (ОПиУ/ДДС/Баланс) + инструменты для команды (задачи, KPI, роли, мессенджер). MP Profit закрывает всё это
+    от 299 ₽ — это и есть незанятая ниша.
+  </div>
+
+  <!-- ── SWOT ── -->
+  <h2>3. SWOT: сильные и слабые стороны MP Profit</h2>
+  <p>SWOT — взгляд на продукт с 4 сторон: что мы умеем лучше других, где слабее, какие есть возможности на рынке и что нам угрожает.</p>
+
+  <div class="swot">
+    <div class="box s">
+      <h4>Сильные стороны</h4>
+      <ul>
+        <li>Цена от 299 ₽/мес — в ~10 раз дешевле прямого конкурента TrueStats. Почти нулевой барьер входа.</li>
+        <li>Поддержка Детского Мира — единственные на рынке наравне с WB и Ozon.</li>
+        <li>Полный управленческий учёт: ОПиУ, ДДС, Баланс — чего нет у прямых аналитических конкурентов.</li>
+        <li>Инструменты для команды: таск-менеджер, KPI, роли доступа, внутренний мессенджер.</li>
+        <li>Мобильное приложение + Telegram-бот с ежедневной сводкой в 7:00 МСК.</li>
+        <li>Официальный партнёр WB и Яндекс Маркета, отечественное ПО, данные в РФ.</li>
+      </ul>
+    </div>
+    <div class="box w">
+      <h4>Слабые стороны</h4>
+      <ul>
+        <li>Нет внешней аналитики рынка (ниши, конкуренты, спрос) — в отличие от MPStats, LikeStats, Moneyplace.</li>
+        <li>Менее известный бренд, чем у лидеров рынка.</li>
+        <li>Пока нет интеграции с 1С (есть у «Финансиста» и Seller24) — барьер для крупного бизнеса с бухгалтерией.</li>
+        <li>Аналитика рекламных кампаний и AI — ещё в разработке (план на 2 кв. 2026).</li>
+      </ul>
+    </div>
+    <div class="box o">
+      <h4>Возможности</h4>
+      <ul>
+        <li>Поток новичков и небольших селлеров, которым дорогие сервисы не по карману.</li>
+        <li>Растущий спрос на управление прибылью из-за профессионализации рынка.</li>
+        <li>Селлеры на Детском Мире — аудитория, которую конкуренты не обслуживают.</li>
+        <li>Бизнес с наёмной командой, которому нужны не только цифры, но и управление людьми.</li>
+        <li>Партнёрская программа для менторов, обучающих центров и консалтинга.</li>
+      </ul>
+    </div>
+    <div class="box t">
+      <h4>Угрозы</h4>
+      <ul>
+        <li>Конкуренты могут добавить поддержку Детского Мира и убрать это преимущество.</li>
+        <li>Ценовое давление и демпинг в сегменте дешёвых сервисов.</li>
+        <li>Сокращение общего числа селлеров уменьшает базу потенциальных клиентов.</li>
+        <li>Крупные экосистемы (СКБ Контур / Moneyplace, InSales с AI) усиливают продукты.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <div class="ct">Главные опоры для лендингов (УТП)</div>
+    Цена 299 ₽ · Детский Мир только у нас · полный управленческий учёт (ОПиУ/ДДС/Баланс) ·
+    инструменты для команды · официальный партнёр WB и Яндекс Маркета.
+  </div>
+
+  <!-- ── СТРАТЕГИЯ ── -->
+  <h2>4. Стратегия: сообщения под аудитории</h2>
+  <p>На основе анализа — какие лендинги имеет смысл делать и чем «цеплять» каждую группу. Это план для следующего шага.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Аудитория / тема лендинга</th>
+        <th>Главное сообщение</th>
+        <th>Ключевой аргумент</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Новички на маркетплейсах</td>
+        <td>«Начни считать реальную прибыль с первого дня — за 299 ₽»</td>
+        <td>Низкий барьер входа, простота, 3 дня бесплатно без карты</td>
+      </tr>
+      <tr>
+        <td>Селлеры на Детском Мире</td>
+        <td>«Единственный сервис, который видит твой Детский Мир»</td>
+        <td>Уникальная интеграция, которой нет у конкурентов</td>
+      </tr>
+      <tr>
+        <td>Растущий бизнес с командой</td>
+        <td>«Не просто аналитика — финансовый штаб для всей команды»</td>
+        <td>Таск-менеджер, KPI, роли доступа, мессенджер</td>
+      </tr>
+      <tr>
+        <td>Опытные селлеры / финдиректора</td>
+        <td>«Полный управленческий учёт: ОПиУ, ДДС, Баланс»</td>
+        <td>Отчётность уровня финдиректора без 1С и Excel</td>
+      </tr>
+      <tr>
+        <td>Консалтинг, менторы, обучение</td>
+        <td>«Ведите всех клиентов в одном окне + партнёрская программа»</td>
+        <td>Мультимагазины, автоматические выплаты партнёрам</td>
+      </tr>
+      <tr>
+        <td>«Заложники операционки»</td>
+        <td>«Данные за секунды, без сводок в Excel»</td>
+        <td>Авто-сбор по API, сводка в Telegram в 7:00, экономия времени</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cards" style="margin-top:16px">
+    <div class="callout blue" style="margin:0">
+      <div class="ct">Против кого позиционироваться</div>
+      Прямой конкурент — TrueStats (тот же тип продукта, но дороже в ~10 раз и без Детского Мира).
+      На лендингах для новичков и среднего бизнеса логично подчёркивать «всё то же и больше — за 299 ₽».
+    </div>
+    <div class="callout amber" style="margin:0">
+      <div class="ct">Чего избегать в обещаниях</div>
+      Не обещать внешнюю аналитику ниш/конкурентов и интеграцию с 1С — этого пока нет.
+      Фокус на сильных сторонах: прибыль, управленческий учёт, команда, цена, Детский Мир.
+    </div>
+  </div>
+
+  <footer>
+    Документ подготовлен для MP Profit (mpprofit.ru) · данные 2025–2026 гг. ·
+    цены и функции конкурентов могут меняться — перед публикацией стоит перепроверить актуальные тарифы.
+  </footer>
+
+</div>
+</body>
+</html>
